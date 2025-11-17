@@ -1,15 +1,16 @@
-/* ========================================================= */
-/* RESET                                                     */
-/* ========================================================= */
+/* TODO */
 
+/* -------------------------------------------------- */
+/* RESET CSS                                           */
+/* -------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
     font-size: 16px;
-    box-sizing: border-box;
 }
 
 body {
@@ -26,12 +27,12 @@ a {
     display: grid;
     grid-template-columns: [full-start] 0.6fr [center-end center-start] 0.4fr [full-end];
     grid-template-rows: repeat(6, min-content);
+    column-gap: 32px;
 }
 
-/* ========================================================= */
-/* DESKTOP SECTION                                           */
-/* ========================================================= */
-
+/* -------------------------------------------------- */
+/* NAVIGATION — Desktop                                */
+/* -------------------------------------------------- */
 nav {
     display: flex;
     grid-column: full-start / full-end;
@@ -42,10 +43,11 @@ nav {
 nav ul {
     list-style: none;
     display: flex;
-    align-items: center;
 }
 
 nav ul li {
+    display: flex;
+    align-items: center;
     padding-right: 1rem;
 }
 
@@ -53,14 +55,13 @@ nav ul li:last-child {
     padding-right: 1.5rem;
 }
 
-nav > a {
+nav>a {
     display: flex;
     align-items: center;
 }
 
-/* LOGO */
 .logo {
-    height: 3rem;
+    height: 2rem;
     margin-left: 1.5rem;
 }
 
@@ -78,24 +79,25 @@ nav > a {
     color: #aaa;
 }
 
-/* DESKTOP HEADER */
+/* -------------------------------------------------- */
+/* HEADER                                              */
+/* -------------------------------------------------- */
 header {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: #D8D8D8;
+    background-color: #d8d8d8;
 }
 
-.imagecontainer {
+.imgcontainer {
     padding: 2rem 1.5rem;
 }
 
-header > img {
+header>img {
     max-width: 100%;
     height: auto;
 }
 
-header > div {
+header>div {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -103,15 +105,15 @@ header > div {
     padding: 0 1.5rem;
 }
 
-header > div > h1 {
+header>div>h1 {
+    font-size: xx-large;
+}
+
+header>div>h2 {
     font-size: x-large;
 }
 
-header > div > h2 {
-    font-size: large;
-}
-
-header > div > a {
+header>div>a {
     background-color: #484848;
     display: block;
     width: 100%;
@@ -120,44 +122,45 @@ header > div > a {
     color: #fff;
 }
 
-/* CTA Hover */
-header > div > a:hover {
-    color: rgba(255, 255, 255, 0.5);
-    background-color: rgba(72, 72, 72, 0.5);
+header>div>a:hover {
+    color: red;
+    background-color: white;
+    transition: all 0.1s ease-out;
 }
 
-/* PRACTICE SECTION */
+/* -------------------------------------------------- */
+/* PRACTICE SECTION                                    */
+/* -------------------------------------------------- */
 .practice {
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
 }
 
-.practice > .imagecontainer > img {
+.practice>.imgcontainer>img {
     max-width: 100%;
     height: auto;
 }
 
-.practice > .practice-text {
+.practice>.practice-text {
     padding: 0 1.5rem;
 }
 
-.practice > .practice-text > h1 {
-    font-size: x-large;
+.practice>.practice-text>h1 {
+    font-size: xx-large;
     margin: 2rem 0 1.5rem 0;
 }
 
-.practice > .practice-text > p {
+.practice>.practice-text>p {
     font-size: small;
     font-weight: lighter;
 }
 
-.practice > .practice-text > p > span {
+.practice>.practice-text>p>span {
     display: block;
     padding: 2rem 0;
 }
 
-/* EVENTS SECTION (DESKTOP) */
 .events {
     display: grid;
     grid-template-rows: repeat(3, min-content);
@@ -172,197 +175,365 @@ header > div > a:hover {
     align-items: center;
 }
 
-.events .event-block:last-child {
-    background-color: #d8d8d8;
-}
-
-.events > .event-block > img {
+.events>.event-block>img {
     max-width: 100%;
     height: auto;
     margin: 1rem;
 }
 
-.events > .event-block:first-child > img {
+.events>.event-block:first-child>img {
     margin-top: 2rem;
 }
 
-.events > .event-block > .event-text {
+.events>.event-block:last-child {
+    background-color: #d8d8d8;
+}
+
+.events>.event-block>.event-text {
     margin: 2rem;
 }
 
-.events > .event-block > .event-text h3 {
+.events>.event-block>.event-text>h3 {
     font-size: medium;
 }
 
-.events > .event-block > .event-text p,
-.events > .event-block > .event-text a {
+.events>.event-block>.event-text>p,
+.events>.event-block>.event-text>a {
     font-size: small;
 }
 
-.events > .event-block > .event-text a {
+.events>.event-block>.event-text>a {
     color: #3434c6;
 }
 
-.events > .event-block > .event-text p {
-    margin: 0.5rem 0;
-}
+/* ======================================================================= */
+/* ======================  LEARNING SECTION  ============================= */
+/* ======================================================================= */
 
-/* FOOTER */
-footer {
+/* Full-width grey wrapper */
+.learning {
     grid-column: full-start / full-end;
+    background-color: #e7e7e7;
+    padding: 2rem 0;
+}
+
+/* Section title */
+.learning>h1 {
+    text-align: center;
+    font-size: xx-large;
+    margin: 2rem 0 1rem 0;
+}
+
+/* 
+   Main card grid (3×2)
+   Using flex-wrap to match exact Codecademy wireframe
+*/
+.learning-grid {
     display: flex;
-    flex-direction: row;
-    font-size: smaller;
-    border-top: 1px solid #e7e7e7;
+    flex-wrap: wrap;
     justify-content: space-between;
-    padding: 1rem 0 2rem 0;
-    color: #8d8d8d;
+    gap: 32px;
+    padding: 0 72px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-footer > p {
-    margin-left: 1.5rem;
-}
-
-footer > ul {
+/* Each card takes 1/3 width */
+.learning-card {
+    flex: 0 0 calc(33.333% - 32px);
+    background-color: #fff;
     display: flex;
-    list-style: none;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
 }
 
-footer > ul > li {
+/* Card image */
+.learning-card>img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Card content container */
+.learning-info {
+    padding: 16px;
+    text-align: left;
+    flex-grow: 1;
+}
+
+/* Card title */
+.learning-info>h3 {
+    font-size: medium;
+    margin-bottom: 8px;
+}
+
+/* Category label */
+.learning-info>.course-type {
+    font-size: small;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+/* Description text */
+.learning-info>.course-desc {
+    font-size: small;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* ======================================================================= */
+/* ==========================  THESIS SECTION  =========================== */
+/* ======================================================================= */
+
+/* Shared text style for small grey paragraphs */
+.thesis-text p,
+.thesis-info p {
+    font-size: small;
+    color: #666;
+}
+
+/* Section title */
+.thesis-heading {
+    grid-column: full-start / full-end;
+    text-align: center;
+    font-size: xx-large;
+    padding: 2rem 0;
+}
+
+/*
+   Main layout:
+   Left 60% = Video + text
+   Right 40% = Two stacked cards
+*/
+.thesis-container {
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    column-gap: 32px;
+    padding: 0 72px 32px;
+}
+
+/* Left side column */
+.thesis-left {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Thesis video */
+.vidcontainer>video {
+    width: 100%;
+    height: auto;
+}
+
+/* Text content below video */
+.thesis-text {
+    padding-top: 1.5rem;
+}
+
+.thesis-text>h2 {
+    font-size: x-large;
+    margin-bottom: 0.5rem;
+}
+
+/* Right side with two cards */
+.thesis-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Each card */
+.thesis-block {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.thesis-block:first-child {
+    background-color: #e7e7e7;
+}
+
+/* Card thumbnail */
+.thesis-block>img {
+    width: 35%;
+    height: auto;
     margin-right: 1rem;
 }
 
-footer > ul > li:last-child {
+/* Card title */
+.thesis-info>h3 {
+    font-size: medium;
+    margin-bottom: 0.5rem;
+}
+
+/* -------------------------------------------------- */
+/* FOOTER                                              */
+/* -------------------------------------------------- */
+footer {
+    grid-column: full-start / full-end;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0 2rem 0;
+    font-size: smaller;
+    border-top: 1px solid #e7e7e7;
+    color: #8d8d8d;
+}
+
+footer>p {
+    margin-left: 1.5rem;
+}
+
+footer>ul {
+    list-style: none;
+    display: flex;
+}
+
+footer>ul>li {
+    margin-right: 1rem;
+}
+
+footer>ul>li:last-child {
     margin-right: 1.5rem;
 }
 
-/* ----------------------------------------------- */
-/* HIDE MOBILE ELEMENTS ON DESKTOP                 */
-/* ----------------------------------------------- */
+/* ======================================================================= */
+/* ============================  MOBILE  ================================= */
+/* ======================================================================= */
+
 #nav-mobile,
-.events > .event-block > .event-img-mobile {
+.events>.event-block>.event-img-mobile {
     display: none;
 }
 
-/* ========================================================= */
-/* MOBILE SECTION                                             */
-/* ========================================================= */
-
 @media screen and (max-width: 40rem) {
 
-    /* Hide desktop nav + practice */
     nav,
     .practice {
         display: none;
     }
 
-    /* MOBILE NAV */
     #nav-mobile {
         display: flex;
         align-items: center;
-        justify-content: space-around;
         height: 4rem;
         grid-column: full-start / full-end;
+        justify-content: space-around;
     }
 
-    /* MOBILE HEADER */
     header {
         display: grid;
         grid-column: full-start / full-end;
     }
 
-    .imagecontainer {
+    .imgcontainer {
         padding: 0;
     }
 
-    header > div {
+    header>div {
         display: block;
         width: auto;
         height: auto;
         padding: 2rem 1rem;
     }
 
-    header > div > h1 {
-        font-size: 3rem;
-        padding: 2rem 0 2rem 0;
+    header>div>h1 {
+        padding: 2rem 0;
     }
 
-    header > div > h2 {
-        font-size: x-large;
+    header>div>h2 {
         font-weight: normal;
         padding-bottom: 1.5rem;
     }
 
-    header > div > a {
+    header>div>a {
         opacity: 0.5;
     }
 
-    /* MOBILE EVENTS */
+    /* EVENTS (Mobile) */
     .events {
-        display: grid;
         grid-column: full-start / full-end;
         border-left: none;
     }
 
-    .events > .event-block {
+    .events>.event-block {
         display: flex;
         flex-direction: column;
-        padding: 1rem 1rem 2rem 1rem;
+        padding: 1rem;
+        border: none;
     }
 
-    .events > .event-block:first-child > img {
-        margin-top: 0;
-    }
-
-    .events > .event-block > img {
+    .events>.event-block>img {
         display: none;
     }
 
-    .events > .event-block > .event-img-mobile {
+    .events>.event-block>.event-img-mobile {
         display: block;
-        width: 100%;
-        height: auto;
     }
 
-    .events > .event-block > .event-text {
+    .events>.event-block>.event-text {
         width: 100%;
-        height: auto;
         padding-left: 1rem;
     }
 
-    .events > .event-block > .event-text > h3 {
-        font-size: xx-large;
-    }
-
-    .events > .event-block > .event-text > p,
-    .events > .event-block > .event-text > a {
-        font-size: large;
-        font-weight: lighter;
-    }
-
-    .events > .event-block > img {
-        display: none;
-    }
-
-    .events > .event-block > .event-img-mobile {
-        display: block;
-    }
-
-
-    /* MOBILE FOOTER */
-    footer > ul {
-        display: none;
-    }
-
-    .events{
-        border-left: none;
-    }
-
-    .events > .event-block:last-child{
+    /* ---------------------------- */
+    /* LEARNING — Mobile            */
+    /* ---------------------------- */
+    .learning {
         background-color: #fff;
-        border-bottom: 1px solid #e7e7e7;
+    }
+
+    /* Stack vertically */
+    .learning-grid {
+        flex-direction: column;
+        gap: 16px;
+        padding: 0 16px 32px;
+    }
+
+    /* Full-width card */
+    .learning-card {
+        flex: 1 0 100%;
+        background-color: #d8d8d8;
+    }
+
+    /* Hide images + extra details */
+    .learning-card>img,
+    .learning-info>.course-type,
+    .learning-info>.course-desc {
+        display: none;
+    }
+
+    .learning-info {
+        padding: 1rem 0 1.5rem 1rem;
+    }
+
+    .learning-info>h3 {
+        font-size: large;
+    }
+
+    /* ---------------------------- */
+    /* THESIS — Mobile              */
+    /* ---------------------------- */
+
+    /* Hide right column + text */
+    .thesis-text,
+    .thesis-right {
+        display: none;
+    }
+
+    /* Video full-width */
+    .thesis-container {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    footer {
+        padding: 1rem 0;
+        color: black;
+    }
+
+    footer>ul {
+        display: none;
     }
 }
-
-/* *********************** */
-/** End of Mobile Section **/
