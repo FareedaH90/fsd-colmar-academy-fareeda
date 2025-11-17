@@ -1,15 +1,14 @@
-/* ========================================================= */
-/* RESET                                                     */
-/* ========================================================= */
+/* TODO */
 
+/* Reset CSS */
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
     font-size: 16px;
-    box-sizing: border-box;
 }
 
 body {
@@ -26,12 +25,12 @@ a {
     display: grid;
     grid-template-columns: [full-start] 0.6fr [center-end center-start] 0.4fr [full-end];
     grid-template-rows: repeat(6, min-content);
+    column-gap: 32px;
 }
 
-/* ========================================================= */
-/* DESKTOP SECTION                                           */
-/* ========================================================= */
+/** Start of Desktop Section **/
 
+/* Navigation section */
 nav {
     display: flex;
     grid-column: full-start / full-end;
@@ -42,10 +41,11 @@ nav {
 nav ul {
     list-style: none;
     display: flex;
-    align-items: center;
 }
 
 nav ul li {
+    display: flex;
+    align-items: center;
     padding-right: 1rem;
 }
 
@@ -53,14 +53,13 @@ nav ul li:last-child {
     padding-right: 1.5rem;
 }
 
-nav > a {
+nav>a {
     display: flex;
     align-items: center;
 }
 
-/* LOGO */
 .logo {
-    height: 3rem;
+    height: 2rem;
     margin-left: 1.5rem;
 }
 
@@ -78,24 +77,23 @@ nav > a {
     color: #aaa;
 }
 
-/* DESKTOP HEADER */
+/* Header section */
 header {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: #D8D8D8;
+    background-color: #d8d8d8;
 }
 
-.imagecontainer {
+.imgcontainer {
     padding: 2rem 1.5rem;
 }
 
-header > img {
+header>img {
     max-width: 100%;
     height: auto;
 }
 
-header > div {
+header>div {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -103,15 +101,15 @@ header > div {
     padding: 0 1.5rem;
 }
 
-header > div > h1 {
+header>div>h1 {
+    font-size: xx-large;
+}
+
+header>div>h2 {
     font-size: x-large;
 }
 
-header > div > h2 {
-    font-size: large;
-}
-
-header > div > a {
+header>div>a {
     background-color: #484848;
     display: block;
     width: 100%;
@@ -120,44 +118,43 @@ header > div > a {
     color: #fff;
 }
 
-/* CTA Hover */
-header > div > a:hover {
-    color: rgba(255, 255, 255, 0.5);
-    background-color: rgba(72, 72, 72, 0.5);
+header>div>a:hover {
+    color: red;
+    background-color: white;
+    transition: all 0.1s ease-out;
 }
 
-/* PRACTICE SECTION */
+/* Practice section */
 .practice {
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
 }
 
-.practice > .imagecontainer > img {
+.practice>.imgcontainer>img {
     max-width: 100%;
     height: auto;
 }
 
-.practice > .practice-text {
+.practice>.practice-text {
     padding: 0 1.5rem;
 }
 
-.practice > .practice-text > h1 {
-    font-size: x-large;
+.practice>.practice-text>h1 {
+    font-size: xx-large;
     margin: 2rem 0 1.5rem 0;
 }
 
-.practice > .practice-text > p {
+.practice>.practice-text>p {
     font-size: small;
     font-weight: lighter;
 }
 
-.practice > .practice-text > p > span {
+.practice>.practice-text>p>span {
     display: block;
     padding: 2rem 0;
 }
 
-/* EVENTS SECTION (DESKTOP) */
 .events {
     display: grid;
     grid-template-rows: repeat(3, min-content);
@@ -172,42 +169,181 @@ header > div > a:hover {
     align-items: center;
 }
 
-.events .event-block:last-child {
-    background-color: #d8d8d8;
-}
-
-.events > .event-block > img {
+.events>.event-block>img {
     max-width: 100%;
     height: auto;
     margin: 1rem;
 }
 
-.events > .event-block:first-child > img {
+.events>.event-block:first-child>img {
     margin-top: 2rem;
 }
 
-.events > .event-block > .event-text {
-    margin: 2rem;
+.events>.event-block:last-child {
+    background-color: #d8d8d8;
 }
 
-.events > .event-block > .event-text h3 {
+.events>.event-block>div>h3 {
     font-size: medium;
 }
 
-.events > .event-block > .event-text p,
-.events > .event-block > .event-text a {
+.events>.event-block>.event-text {
+    margin: 2rem;
+}
+
+.events>.event-block>.event-text>p,
+.events>.event-block>.event-text>a {
     font-size: small;
 }
 
-.events > .event-block > .event-text a {
-    color: #3434c6;
-}
-
-.events > .event-block > .event-text p {
+.events>.event-block>.event-text>p {
     margin: 0.5rem 0;
 }
 
-/* FOOTER */
+.events>.event-block>.event-text>a {
+    color: #3434c6;
+}
+
+/* Learning section */
+.learning {
+    grid-column: full-start / full-end;
+    background-color: #e7e7e7;
+    padding: 2rem 0;
+}
+
+.learning>h1 {
+    text-align: center;
+    font-size: xx-large;
+    margin: 2rem 0 1rem 0;
+}
+
+.learning-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 0 72px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.learning-card {
+    flex: 0 0 calc(33.333% - 32px);
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.learning-card>img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.learning-info {
+    padding: 16px;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.learning-info>h3 {
+    font-size: medium;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.learning-info>.course-type {
+    font-size: small;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.learning-info>.course-desc {
+    font-size: small;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* -------------------------------- */
+/* THESIS SECTION  */
+/* -------------------------------- */
+
+.thesis-heading {
+    grid-column: full-start / full-end;
+    text-align: center;
+    font-size: xx-large;
+    padding: 2rem 0;
+}
+
+/* NEW parent grid container */
+.thesis-container {
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    column-gap: 32px;
+    padding: 0 72px 32px;
+}
+
+.thesis-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.vidcontainer>video {
+    width: 100%;
+    height: auto;
+}
+
+.thesis-text {
+    padding-top: 1.5rem;
+}
+
+.thesis-text>h2 {
+    font-size: x-large;
+    margin-bottom: 0.5rem;
+}
+
+.thesis-text>p {
+    font-size: small;
+    color: #666;
+}
+
+.thesis-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.thesis-block {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.thesis-block:first-child {
+    background-color: #e7e7e7;
+}
+
+.thesis-block>img {
+    width: 35%;
+    height: auto;
+    margin-right: 1rem;
+}
+
+.thesis-info>h3 {
+    font-size: medium;
+    margin-bottom: 0.5rem;
+}
+
+.thesis-info>p {
+    font-size: small;
+    color: #666;
+}
+
+/* Footer */
 footer {
     grid-column: full-start / full-end;
     display: flex;
@@ -219,148 +355,147 @@ footer {
     color: #8d8d8d;
 }
 
-footer > p {
+footer>p {
     margin-left: 1.5rem;
 }
 
-footer > ul {
-    display: flex;
+footer>ul {
     list-style: none;
+    display: flex;
 }
 
-footer > ul > li {
+footer>ul>li {
     margin-right: 1rem;
 }
 
-footer > ul > li:last-child {
+footer>ul>li:last-child {
     margin-right: 1.5rem;
 }
 
-/* ----------------------------------------------- */
-/* HIDE MOBILE ELEMENTS ON DESKTOP                 */
-/* ----------------------------------------------- */
+/** Mobile section **/
 #nav-mobile,
-.events > .event-block > .event-img-mobile {
+.events>.event-block>.event-img-mobile {
     display: none;
 }
 
-/* ========================================================= */
-/* MOBILE SECTION                                             */
-/* ========================================================= */
-
 @media screen and (max-width: 40rem) {
 
-    /* Hide desktop nav + practice */
     nav,
     .practice {
         display: none;
     }
 
-    /* MOBILE NAV */
     #nav-mobile {
         display: flex;
         align-items: center;
-        justify-content: space-around;
         height: 4rem;
         grid-column: full-start / full-end;
+        justify-content: space-around;
     }
 
-    /* MOBILE HEADER */
     header {
         display: grid;
         grid-column: full-start / full-end;
     }
 
-    .imagecontainer {
+    .imgcontainer {
         padding: 0;
     }
 
-    header > div {
+    header>div {
         display: block;
         width: auto;
         height: auto;
         padding: 2rem 1rem;
     }
 
-    header > div > h1 {
-        font-size: 3rem;
-        padding: 2rem 0 2rem 0;
+    header>div>h1 {
+        padding: 2rem 0;
     }
 
-    header > div > h2 {
-        font-size: x-large;
+    header>div>h2 {
         font-weight: normal;
         padding-bottom: 1.5rem;
     }
 
-    header > div > a {
+    header>div>a {
         opacity: 0.5;
     }
 
-    /* MOBILE EVENTS */
     .events {
         display: grid;
         grid-column: full-start / full-end;
         border-left: none;
     }
 
-    .events > .event-block {
+    .events>.event-block {
         display: flex;
         flex-direction: column;
-        padding: 1rem 1rem 2rem 1rem;
+        padding: 1rem;
+        border: none;
     }
 
-    .events > .event-block:first-child > img {
-        margin-top: 0;
-    }
-
-    .events > .event-block > img {
-        display: none;
-    }
-
-    .events > .event-block > .event-img-mobile {
-        display: block;
+    .events>.event-block>.event-text {
         width: 100%;
-        height: auto;
-    }
-
-    .events > .event-block > .event-text {
-        width: 100%;
-        height: auto;
         padding-left: 1rem;
     }
 
-    .events > .event-block > .event-text > h3 {
-        font-size: xx-large;
-    }
-
-    .events > .event-block > .event-text > p,
-    .events > .event-block > .event-text > a {
-        font-size: large;
-        font-weight: lighter;
-    }
-
-    .events > .event-block > img {
+    .events>.event-block>img {
         display: none;
     }
 
-    .events > .event-block > .event-img-mobile {
+    .events>.event-block>.event-img-mobile {
         display: block;
     }
 
+    /* Mobile - Learning */
+    .learning {
+        background-color: #fff;
+    }
 
-    /* MOBILE FOOTER */
-    footer > ul {
+    .learning-grid {
+        flex-direction: column;
+        gap: 16px;
+        padding: 0 16px 32px;
+    }
+
+    .learning-card {
+        flex: 1 0 100%;
+        background-color: #d8d8d8;
+    }
+
+    .learning-card>img,
+    .learning-info>.course-type,
+    .learning-info>.course-desc {
         display: none;
     }
 
-    .events{
-        border-left: none;
+    .learning-info {
+        padding: 1rem 0 1.5rem 1rem;
     }
 
-    .events > .event-block:last-child{
-        background-color: #fff;
-        border-bottom: 1px solid #e7e7e7;
+    .learning-info>h3 {
+        font-size: large;
+    }
+
+    /* Mobile - Thesis */
+    .thesis-text,
+    .thesis-right {
+        display: none;
+    }
+
+    .thesis-container {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    footer {
+        padding: 1rem 0;
+        color: black;
+    }
+
+    footer>ul {
+        display: none;
     }
 }
 
